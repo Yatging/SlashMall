@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SlashMall | 血拼网 - 消费主义艺术展</title>
+    <style>
+        :root {
+            --pdd-red: #e02e24;
+            --pdd-dark-red: #c91910;
+            --pdd-orange: #ff5706;
+            --pdd-yellow: #f6a723;
+            --bg-gray: #f4f4f4;
+            --text-primary: #151516;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-gray);
+            color: var(--text-primary);
+            min-height: 100vh;
+            /* PC端移除最大宽度限制，改为居中容器 */
+        }
+
+        /* 主容器：控制PC端最大宽度并居中 */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* --- 顶部导航 (PC适配版) --- */
+        .header {
+            background-color: #fff;
+            padding: 15px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+        }
+
+        .header-content {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo-group {
+            display: flex;
+            align-items: center;
+        }
+
+        .logo {
+            color: var(--pdd-red);
+            font-weight: 900;
+            font-size: 28px;
+            font-style: italic;
+            letter-spacing: -1px;
+            margin-right: 10px;
+        }
+
+        .logo-en {
+            color: #333;
+            font-weight: 700;
+            font-size: 20px;
+        }
+
+        .search-bar-pc {
+            flex: 1;
+            max-width: 600px;
+            margin: 0 40px;
+            background: #ededed;
+            border-radius: 30px;
+            padding: 12px 25px;
+            display: flex;
+            align-items: center;
+            color: #999;
+            font-size: 16px;
+            border: 2px solid transparent;
+            transition: all 0.3s;
+        }
+        
+        .search-bar-pc:hover {
+             border-color: var(--pdd-red);
+        }
+
+        /* --- 百亿补贴横幅 (PC增强版) --- */
+        .subsidy-banner-pc {
+            background: linear-gradient(90deg, #ffede6, #fff4e8, #fff);
+            border-radius: 12px;
+            padding: 25px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border: 2px solid #ffe1d3;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 15px rgba(224, 46, 36, 0.1);
+        }
+
+        .subsidy-text-big h2 {
+            color: var(--pdd-red);
+            font-weight: 900;
+            font-size: 32px;
+            font-style: italic;
+            margin-bottom: 10px;
+        }
+        
+        .subsidy-subtext {
+             font-size: 18px;
+             color: #555;
+        }
+        
+        .highlight-price {
+            font-size: 24px;
+            color: var(--pdd-red);
+            font-weight: bold;
+            background: yellow;
+            padding: 0 5px;
+        }
+
+        /* --- 商品流 (PC响应式网格) --- */
+        /* 核心修改：使用 auto-fill 和 minmax 实现PC端自动换行排列 */
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: 25px;
+        }
+
+        .product-card {
+            background: #fff;
+            border-radius: 12px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            transition: transform 0.3s, box-shadow 0.3s;
+            border: 1px solid transparent;
+            position: relative;
+        }
+        
+        /* 鼠标悬停效果 */
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            border-color: var(--pdd-red);
+        }
+
+        /* 图片占位符 (核心修改：增大尺寸，预留空位) */
+        .product-img-slot {
+            width: 100%;
+            /* 设置为纵向长图比例，更具视觉冲击力 */
+            aspect-ratio: 3 / 4; 
+            background-color: #e0e0e0;
+            /* 添加占位符纹理 */
+            background-image: repeating-linear-gradient(45deg, #e0e0e0 0, #e0e0e0 10px, #ebebeb 10px, #ebebeb 20px);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: #999;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* 模拟拼多多的粗糙贴图标签 */
+        .slot-label {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            background: var(--pdd-red);
+            color: white;
+            padding: 4px 10px;
+            font-size: 14px;
+            font-weight: bold;
+            transform: rotate(-5deg);
+            box-shadow: 2px 2px 5px rgba(0,0,0,0.3);
+        }
+        
+        .slot-placeholder-text {
+            font-size: 18px;
+            font-weight: bold;
+            text-align: center;
+            padding: 20px;
+            border: 3px dashed #ccc;
+        }
+
+        .product-info {
+            padding: 15px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .product-title {
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--text-primary);
+            line-height: 1.5;
+            margin-bottom: 12px;
+            /* 允许标题显示更多行 */
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .price-row {
+            display: flex;
+            align-items: baseline;
+            color: var(--pdd-red);
+            margin-bottom: 8px;
+        }
+
+        .currency { font-size: 16px; font-weight: bold;}
+        /* 夸大整数部分 */
+        .price-int { font-size: 32px; font-weight: 900; letter-spacing: -1px;}
+        .price-dec { font-size: 16px; font-weight: bold;}
+        .sales-info { font-size: 13px; color: #9c9c9c; margin-left: auto; }
+
+        .buy-btn {
+            background: linear-gradient(to right, var(--pdd-orange), var(--pdd-red));
+            color: white;
+            text-align: center;
+            padding: 12px;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: bold;
+            width: 100%;
+            border: none;
+            cursor: pointer;
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.03); }
+            100% { transform: scale(1); }
+        }
+
+        /* --- 砍一刀弹窗 (Modal) --- */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            z-index: 999;
+            display: none; /* 默认隐藏 */
+            justify-content: center;
+            align-items: center;
+            backdrop-filter: blur(5px);
+        }
+
+        /* 弹窗出现动画 */
+        @keyframes popIn {
+            0% { transform: scale(0.5); opacity: 0; }
+            80% { transform: scale(1.1); opacity: 1; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        .modal-content {
+            background: linear-gradient(135deg, #ff4d42, #e02e24);
+            width: 90%;
+            max-width: 450px;
+            border-radius: 20px;
+            padding: 30px;
+            text-align: center;
+            color: white;
+            position: relative;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+            border: 4px solid #ffd700; /* 金边 */
+            animation: popIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 10px;
+            right: 15px;
+            font-size: 30px;
+            color: rgba(255,255,255,0.7);
+            cursor: pointer;
+        }
+        
+        .close-btn:hover { color: white; }
+
+        .modal-header-text {
+            font-size: 28px;
+            font-weight: 900;
+            margin-bottom: 15px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .modal-body-box {
+            background: #fff;
+            color: #333;
+            padding: 20px;
+            border-radius: 15px;
+            margin-bottom: 20px;
+        }
+        
+        .red-text { color: var(--pdd-red); font-weight: bold; }
+        .big-money { font-size: 48px; font-weight: 900; color: var(--pdd-red); line-height: 1.2;}
+        .progress-tip { font-size: 18px; background: #fff4e8; display: inline-block; padding: 5px 15px; border-radius: 20px; color: var(--pdd-orange); font-weight: bold;}
+
+        .modal-action-btn {
+            background: linear-gradient(to bottom, #ffd700, #ffaa00);
+            color: #c91910;
+            border: none;
+            padding: 15px 30px;
+            font-size: 24px;
+            font-weight: 900;
+            border-radius: 50px;
+            cursor: pointer;
+            width: 100%;
+            box-shadow: 0 8px 0 #d48d00, 0 15px 20px rgba(0,0,0,0.2);
+            transition: all 0.1s;
+        }
+        
+        .modal-action-btn:active {
+            transform: translateY(4px);
+            box-shadow: 0 4px 0 #d48d00, 0 8px 10px rgba(0,0,0,0.2);
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        <div class="container header-content">
+            <div class="logo-group">
+                <div class="logo">血拼网</div>
+                <div class="logo-en">SlashMall</div>
+            </div>
+            <div class="search-bar-pc">
+                🔍 <span style="margin-left: 10px;">搜索 "9.9元包邮 兰博基尼五元代金券"</span>
+            </div>
+            <div style="font-weight: bold; color: var(--pdd-red); cursor: pointer;">
+                 登录 / 注册领红包
+            </div>
+        </div>
+    </div>
+
+    <div class="container" style="margin-top: 30px;">
+        
+        <div class="subsidy-banner-pc">
+            <div class="subsidy-text-big">
+                <h2>⚡️ 断手补贴 | 官方重新定义“正品”</h2>
+                <p class="subsidy-subtext">劳力士(塑料版) 仅需 <span class="highlight-price">¥19.9</span>？ 差1人成团！</p>
+            </div>
+            <div style="text-align: right;">
+                <div style="color: var(--pdd-orange); font-weight:bold; font-size:16px; margin-bottom: 5px;">距离价格恢复原价还有</div>
+                <div id="timer" style="background:var(--pdd-red); color:white; padding:8px 15px; border-radius:8px; font-size:24px; font-weight: 900; letter-spacing: 2px;">00:00:00</div>
+            </div>
+        </div>
+
+        <div class="product-grid" id="productList">
+            </div>
+        
+        <div style="text-align: center; margin: 50px 0; color: #999;">
+            —— 已经到底了，因为美工跑路了 ——
+        </div>
+
+    </div>
+
+    <div class="modal-overlay" id="kanDaoModal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeModal()">×</span>
+            <div class="modal-header-text">恭喜你！触发隐藏福利</div>
+            <div class="modal-body-box">
+                <p style="font-size: 18px; margin-bottom: 10px;">获得一次<span class="red-text">“砍至0元”</span>机会</p>
+                <div class="big-money">¥ 9999.00</div>
+                <p style="color: #666; margin: 15px 0;">现金大礼包已入账 99.99%</p>
+                <div class="progress-tip">⚡️仅差 <span style="font-size: 24px;">0.01%</span> 即可提现</div>
+            </div>
+            <button class="modal-action-btn" onclick="alert('邀请发送失败！但你的朋友已经感受到了压力。')">👉 喊群友砍一刀 👈</button>
+            <p style="margin-top: 15px; font-size: 12px; opacity: 0.8;">*点击即代表同意《自愿放弃人格尊严协议》</p>
+        </div>
+    </div>
+
+    <script>
+        // 模拟商品数据 (为艺术展示预留空位)
+        const products = [
+            {
+                title: "【艺术品位】看不见的皇帝新衣 - 量子隐形布料 (仅限聪明人可见)",
+                priceInt: 0, priceDec: 1, sales: "100万+",
+                label: "官方直营"
+            },
+            {
+                title: "纯手工打造 999足金？空气戒指 戴上它你就是整条街最靓的仔",
+                priceInt: 9, priceDec: 9, sales: "2000+",
+                label: "限时秒杀"
+            },
+            {
+                title: "【智商税特供】来自马里亚纳海沟的新鲜空气罐头 一口提神",
+                priceInt: 1, priceDec: 5, sales: "50万+",
+                label: "坏果包赔"
+            },
+            {
+                title: "人生重来模拟器（体验卡）*仅限梦中使用 醒来概不负责",
+                priceInt: 99, priceDec: 0, sales: "1万+",
+                label: "随时退"
+            },
+            {
+                title: "【亏本冲量】加厚抽纸半张*30包 老板已亏坐公交车逃跑",
+                priceInt: 5, priceDec: 9, sales: "10万+",
+                label: "破损包赔"
+            },
+            {
+                title: "赛博朋克风 机械键盘键帽(仅一个) 随机发货 也许是空格键",
+                priceInt: 12, priceDec: 8, sales: "400+",
+                label: "百亿补贴"
+            },
+            {
+                title: "防脱发洗发水 程序员专用 越洗越秃全额退款 (退款入口已隐藏)",
+                priceInt: 19, priceDec: 9, sales: "5万+",
+                label: "回头客多"
+            },
+             {
+                title: "【华而不实】看起来很贵的塑料奖杯 满足你的虚荣心",
+                priceInt: 2, priceDec: 5, sales: "300+",
+                label: "工厂直供"
+            }
+        ];
+
+        // 渲染商品
+        const productList = document.getElementById('productList');
+        
+        products.forEach((p, index) => {
+            const card = document.createElement('div');
+            card.className = 'product-card';
+            // 核心修改：这里是预留的艺术图展位
+            card.innerHTML = `
+                <div class="product-img-slot">
+                    <div class="slot-label">${p.label}</div>
+                    <div class="slot-placeholder-text">
+                        ART SLOT #${index + 1}<br>
+                        [在此处放置你的<br>拼多多风格艺术品]
+                    </div>
+                </div>
+                <div class="product-info">
+                    <div class="product-title">${p.title}</div>
+                    <div class="price-row">
+                        <span class="currency">¥</span>
+                        <span class="price-int">${p.priceInt}</span>
+                        <span class="price-dec">.${p.priceDec}</span>
+                        <span class="sales-info">已拼${p.sales}件</span>
+                    </div>
+                    <button class="buy-btn">参与混战 (去拼单)</button>
+                </div>
+            `;
+            productList.appendChild(card);
+        });
+
+        // 倒计时逻辑 (增加紧迫感)
+        function updateTimer() {
+            const timerEl = document.getElementById('timer');
+            // 设定一个较短的初始时间
+            let totalSeconds = 3600 * 1 + 60 * 25 + 14; 
+            
+            setInterval(() => {
+                totalSeconds--;
+                if (totalSeconds < 0) totalSeconds = 3600 * 2; // 循环
+
+                let h = Math.floor(totalSeconds / 3600);
+                let m = Math.floor((totalSeconds % 3600) / 60);
+                let s = totalSeconds % 60;
+                
+                const f = (n) => n.toString().padStart(2, '0');
+                timerEl.innerText = `${f(h)}:${f(m)}:${f(s)}`;
+            }, 1000);
+        }
+        updateTimer();
+
+        // --- 弹窗逻辑 ---
+        const modal = document.getElementById('kanDaoModal');
+
+        function openModal() {
+            modal.style.display = 'flex';
+        }
+
+        function closeModal() {
+            modal.style.display = 'none';
+        }
+
+        // 页面加载1.5秒后自动弹出，制造惊喜(惊吓)
+        window.onload = () => {
+            setTimeout(() => {
+                openModal();
+            }, 1500);
+        };
+
+        // 点击遮罩层也可以关闭
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) {
+                closeModal();
+            }
+        })
+
+    </script>
+</body>
+</html>
